@@ -92,3 +92,20 @@ ORDER BY product_id ASC;
 SELECT DISTINCT category
 FROM public.hw13_products
 ORDER BY category ASC;
+
+-- Count & sum tất cả sản phẩm
+SELECT category,
+       COUNT(*) AS product_count,
+       SUM(stock_quantity) AS total_stock
+FROM public.hw13_products
+GROUP BY category
+ORDER BY category ASC;
+
+-- Count & sum chỉ những sản phẩm đang còn active
+SELECT category,
+       COUNT(*) AS active_product_count,
+       SUM(stock_quantity) AS active_total_stock
+FROM public.hw13_products
+WHERE is_active = TRUE
+GROUP BY category
+ORDER BY category ASC;
